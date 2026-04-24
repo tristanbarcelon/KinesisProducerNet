@@ -3,7 +3,8 @@
   <PropertyGroup>
     <PackageId>KinesisProducerNet.Linux</PackageId>
     <Authors>Serhii Daletskyi</Authors>
-    <TargetFramework>netstandard1.3</TargetFramework>
+    <TargetFrameworks>netstandard1.3;net10.0</TargetFrameworks>
+    <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net10.0'">linux-x64</RuntimeIdentifier>
     <Version>0.12.8</Version>
     <Title>KinesisProducerNet.Linux</Title>
     <Description>Unofficial Amazon Kinesis Producer Library (KPL) for .NET. This package contains native executable to run on Linux.</Description>
