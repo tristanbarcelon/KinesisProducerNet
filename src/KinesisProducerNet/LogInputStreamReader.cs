@@ -89,14 +89,15 @@ namespace KinesisProducerNet
                             // with the UNIXProcess#ProcessPipeInputStream that it throws the exception. There
                             // is no other way to detect the other side of the request being closed.
                             //
-                            this.logger.LogInformation($"Received IO Exception during shutdown.  This can happen, but should indicate "
-                                     + "that the stream has been closed: {ioex.Message}");
+                            this.logger.LogInformation(
+                                "Received IO Exception during shutdown. This can happen, but should indicate that the stream has been closed: {Message}",
+                                ioex.Message);
 
                         }
                     }
                     else
                     {
-                        this.logger.LogError("Caught IO Exception while reading log line", ioex);
+                        this.logger.LogError(ioex, "Caught IO Exception while reading log line");
                     }
                 }
             }

@@ -17,11 +17,28 @@ namespace KinesisProducerNet
             var len = 0;
             for (var i = 0; i < 4; i++)
             {
-                len = len * 256 + ioStream.ReadByte();
+                var nextByte = ioStream.ReadByte();
+                if (nextByte < 0)
+                {
+                    throw new EndOfStreamException("Unexpected end of stream while reading frame length.");
+                }
+
+                len = len * 256 + nextByte;
             }
 
             var inBuffer = new byte[len];
-            ioStream.Read(inBuffer, 0, len);
+            var offset = 0;
+            while (offset < len)
+            {
+                var read = ioStream.Read(inBuffer, offset, len - offset);
+                if (read == 0)
+                {
+                    throw new EndOfStreamException("Unexpected end of stream while reading frame payload.");
+                }
+
+                offset += read;
+            }
+
             return inBuffer;
         }
 

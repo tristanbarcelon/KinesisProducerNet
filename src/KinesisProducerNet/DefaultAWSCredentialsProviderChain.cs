@@ -1,4 +1,5 @@
 using Amazon.Runtime;
+using Amazon.Runtime.Credentials;
 
 namespace KinesisProducerNet
 {
@@ -6,7 +7,7 @@ namespace KinesisProducerNet
     {
         public override ImmutableCredentials GetCredentials()
         {
-            return FallbackCredentialsFactory.GetCredentials().GetCredentials();
+            return DefaultAWSCredentialsIdentityResolver.GetCredentials(null).GetCredentials();
         }
     }
 }
