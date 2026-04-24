@@ -3,14 +3,15 @@
   <PropertyGroup>
     <PackageId>KinesisProducerNet.MacOs</PackageId>
     <Authors>Serhii Daletskyi</Authors>
-    <TargetFrameworks>netstandard1.3;net10.0</TargetFrameworks>
-    <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net10.0'">osx-x64</RuntimeIdentifier>
-    <Version>0.12.8</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>osx-x64</RuntimeIdentifier>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <Version>1.0.7</Version>
     <Title>KinesisProducerNet.MacOs</Title>
     <Description>Unofficial Amazon Kinesis Producer Library (KPL) for .NET. This package contains native executable to run on Mac.</Description>
     <PackageProjectUrl>https://github.com/daletskyi/KinesisProducerNet</PackageProjectUrl>
     <PackageLicenseUrl>https://github.com/daletskyi/KinesisProducerNet/blob/master/LICENSE.md</PackageLicenseUrl>
-    <PackageTags>amazon kinesis producer netstandard</PackageTags>
+    <PackageTags>amazon kinesis producer dotnet net10 macos</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

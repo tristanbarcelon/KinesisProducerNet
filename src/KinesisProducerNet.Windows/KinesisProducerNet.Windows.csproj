@@ -3,14 +3,15 @@
   <PropertyGroup>
     <PackageId>KinesisProducerNet.Windows</PackageId>
     <Authors>Serhii Daletskyi</Authors>
-    <TargetFrameworks>netstandard1.3;net10.0</TargetFrameworks>
-    <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net10.0'">win-x64</RuntimeIdentifier>
-    <Version>0.12.8</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <Version>1.0.7</Version>
     <Title>KinesisProducerNet.Windows</Title>
     <Description>Unofficial Amazon Kinesis Producer Library (KPL) for .NET. This package contains native executable to run on Windows.</Description>
     <PackageProjectUrl>https://github.com/daletskyi/KinesisProducerNet</PackageProjectUrl>
     <PackageLicenseUrl>https://github.com/daletskyi/KinesisProducerNet/blob/master/LICENSE.md</PackageLicenseUrl>
-    <PackageTags>amazon kinesis producer netstandard</PackageTags>
+    <PackageTags>amazon kinesis producer dotnet net10 windows</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
