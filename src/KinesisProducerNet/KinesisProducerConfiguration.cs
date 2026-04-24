@@ -39,12 +39,12 @@ namespace KinesisProducerNet
         /// </para>
         /// <para>
         /// If a record has more data by itself than this limit, it will bypass the aggregator. Note
-        /// the backend enforces a limit of 50KB on record size. If you set this beyond 50KB, oversize
+        /// the backend enforces a limit of 10MB on record size. If you set this beyond 10MB, oversize
         /// records will be rejected at the backend.
         /// </para>
         /// Default: 51200
         /// Minimun: 64
-        /// Maximum (inclusive): 1048576
+        /// Maximum (inclusive): 10485760
         /// </summary>
         public ulong AggregationMaxSize { get; set; } = 51200L;
 
@@ -116,13 +116,19 @@ namespace KinesisProducerNet
         /// above the target amount, it is not changed.
         /// </para>
         /// <para>
+        /// If set to false, the core file size soft limit is explicitly set to 0 to disable core dumps.
+        /// </para>
+        /// <para>
+        /// If unset (null), the process leaves the core file size limit unchanged, using the system or environment default.
+        /// </para>
+        /// <para>
         /// Note that even if the limit is successfully raised (or already sufficient), it does not
         /// guarantee that core files will be written on a crash, since that is dependent on operation
         /// system settings that's beyond the control of individual processes.
         /// </para>
-        /// Default: false
+        /// Default: unset
         /// </summary>
-        public bool EnableCoreDumps { get; set; } = false;
+        public bool? EnableCoreDumps { get; set; } = null;
 
         /// <summary>
         /// If true, throttled puts are not retried. The records that got throttled will be failed
@@ -161,7 +167,7 @@ namespace KinesisProducerNet
         /// Minimum level of logs. Messages below the specified level will not be logged.
         /// Logs for the native KPL daemon show up on stderr.
         /// Default: info
-        /// Expected pattern: info|warning|error
+        /// Expected pattern: trace|debug|info|warning|error
         /// </summary>
         public string LogLevel { get; set; } = "info";
 
@@ -325,7 +331,7 @@ namespace KinesisProducerNet
         /// If you do not specify the region and are running in EC2, the library will use the region the instance is in.
         /// </para>
         /// <para>The region is also used to sign requests.</para>
-        /// Expected pattern: ^([a-z]+-[a-z]+-[0-9])?$
+        /// Expected pattern: ^([a-z]+-([a-z]+-)?[a-z]+-[0-9])?$
         /// </summary>
         public string Region { get; set; } = "";
 
@@ -354,6 +360,43 @@ namespace KinesisProducerNet
         /// Default: true
         /// </summary>
         public bool VerifyCertificate { get; set; } = true;
+
+        /// <summary>
+        /// If you have users going through a proxy, set the proxy host here.
+        /// Default: ""
+        /// </summary>
+        public string ProxyHost { get; set; } = "";
+
+        /// <summary>
+        /// If you have users going through a proxy, set the proxy port here.
+        /// Default: 443
+        /// Minimum: 1
+        /// Maximum (inclusive): 65535
+        /// </summary>
+        public ulong ProxyPort { get; set; } = 443L;
+
+        /// <summary>
+        /// If you have users going through a proxy, set the proxy user name here.
+        /// Default: ""
+        /// </summary>
+        public string ProxyUserName { get; set; } = "";
+
+        /// <summary>
+        /// If you have users going through a proxy, set the proxy password here.
+        /// Default: ""
+        /// </summary>
+        public string ProxyPassword { get; set; } = "";
+
+        /// <summary>
+        /// Maximum number of bytes for an unaggregated user record.
+        /// <para>
+        /// Recommended to set to stream's max record size limit.
+        /// </para>
+        /// Default: 1048576
+        /// Minimum: 64
+        /// Maximum (inclusive): 10485760
+        /// </summary>
+        public ulong MaxUserRecordSize { get; set; } = 1048576L;
 
         /// <summary>
         /// Configures the threading model used by the native process for handling requests to AWS Services.
@@ -433,7 +476,6 @@ namespace KinesisProducerNet
                 CollectionMaxCount = CollectionMaxCount,
                 CollectionMaxSize = CollectionMaxSize,
                 ConnectTimeout = ConnectTimeout,
-                EnableCoreDumps = EnableCoreDumps,
                 FailIfThrottled = FailIfThrottled,
                 KinesisEndpoint = KinesisEndpoint,
                 KinesisPort = KinesisPort,
@@ -449,8 +491,17 @@ namespace KinesisProducerNet
                 RecordTtl = RecordTtl,
                 Region = Region,
                 RequestTimeout = RequestTimeout,
-                VerifyCertificate = VerifyCertificate
+                VerifyCertificate = VerifyCertificate,
+                ProxyHost = ProxyHost,
+                ProxyPort = ProxyPort,
+                ProxyUserName = ProxyUserName,
+                ProxyPassword = ProxyPassword
             };
+
+            if (EnableCoreDumps.HasValue)
+            {
+                c.EnableCoreDumps = EnableCoreDumps.Value;
+            }
 
             if (this.ThreadPoolSize > 0)
             {

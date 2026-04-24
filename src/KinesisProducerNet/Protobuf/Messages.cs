@@ -144,6 +144,34 @@ namespace KinesisProducerNet.Protobuf
         public bool ShouldSerializeSetCredentials() => __pbn__actual_message.Is(9);
         public void ResetSetCredentials() => global::ProtoBuf.DiscriminatedUnionObject.Reset(ref __pbn__actual_message, 9);
 
+        [global::ProtoBuf.ProtoMember(10, Name = @"stream_metadata")]
+        public StreamMetadata StreamMetadata
+        {
+            get { return __pbn__actual_message.Is(10) ? ((StreamMetadata)__pbn__actual_message.Object) : default(StreamMetadata); }
+            set { __pbn__actual_message = new global::ProtoBuf.DiscriminatedUnionObject(10, value); }
+        }
+        public bool ShouldSerializeStreamMetadata() => __pbn__actual_message.Is(10);
+        public void ResetStreamMetadata() => global::ProtoBuf.DiscriminatedUnionObject.Reset(ref __pbn__actual_message, 10);
+
+    }
+
+    [global::ProtoBuf.ProtoContract()]
+    public partial class StreamMetadata
+    {
+        [global::ProtoBuf.ProtoMember(1, Name = @"stream_name", IsRequired = true)]
+        public string StreamName { get; set; }
+
+        [global::ProtoBuf.ProtoMember(2, Name = @"stream_id")]
+        [global::System.ComponentModel.DefaultValue("")]
+        public string StreamId
+        {
+            get { return __pbn__StreamId ?? ""; }
+            set { __pbn__StreamId = value; }
+        }
+        public bool ShouldSerializeStreamId() => __pbn__StreamId != null;
+        public void ResetStreamId() => __pbn__StreamId = null;
+        private string __pbn__StreamId;
+
     }
 
     [global::ProtoBuf.ProtoContract()]

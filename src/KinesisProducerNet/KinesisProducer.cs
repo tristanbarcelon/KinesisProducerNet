@@ -219,9 +219,9 @@ namespace KinesisProducerNet
                 }
             }
 
-            if (data != null && data.Length > 1024 * 1024)
+            if (data != null && data.Length > (int)config.MaxUserRecordSize)
             {
-                throw new ArgumentException($"Data must be less than or equal to 1MB in size, got {data.Length} bytes", nameof(data));
+                throw new ArgumentException($"Data must be less than or equal to {config.MaxUserRecordSize} bytes in size, got {data.Length} bytes", nameof(data));
             }
 
             long id = Interlocked.Increment(ref messageNumber) - 1;
@@ -318,6 +318,39 @@ namespace KinesisProducerNet
             {
                 Id = id,
                 Flush = flush
+            };
+
+            this.child.Add(msg);
+        }
+
+        public void SetStreamId(string streamName, string streamId)
+        {
+            if (string.IsNullOrWhiteSpace(streamName))
+            {
+                throw new ArgumentException("Stream name cannot be null or empty", nameof(streamName));
+            }
+
+            if (string.IsNullOrWhiteSpace(streamId))
+            {
+                throw new ArgumentException("Stream ID cannot be null or empty", nameof(streamId));
+            }
+
+            var trimmedStreamName = streamName.Trim();
+            var trimmedStreamId = streamId.Trim();
+
+            this.logger.LogDebug($"Setting StreamId for stream: {trimmedStreamName}, streamId: {trimmedStreamId}");
+
+            var metadata = new StreamMetadata
+            {
+                StreamName = trimmedStreamName,
+                StreamId = trimmedStreamId
+            };
+
+            var id = (ulong)(Interlocked.Increment(ref messageNumber) - 1);
+            var msg = new Message
+            {
+                Id = id,
+                StreamMetadata = metadata
             };
 
             this.child.Add(msg);

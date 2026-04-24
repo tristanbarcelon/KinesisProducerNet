@@ -302,7 +302,51 @@ namespace KinesisProducerNet.Protobuf
         public void ResetVerifyCertificate() => __pbn__VerifyCertificate = null;
         private bool? __pbn__VerifyCertificate;
 
-        [global::ProtoBuf.ProtoMember(26)]
+        [global::ProtoBuf.ProtoMember(26, Name = @"proxy_host")]
+        [global::System.ComponentModel.DefaultValue("")]
+        public string ProxyHost
+        {
+            get { return __pbn__ProxyHost ?? ""; }
+            set { __pbn__ProxyHost = value; }
+        }
+        public bool ShouldSerializeProxyHost() => __pbn__ProxyHost != null;
+        public void ResetProxyHost() => __pbn__ProxyHost = null;
+        private string __pbn__ProxyHost;
+
+        [global::ProtoBuf.ProtoMember(27, Name = @"proxy_port")]
+        [global::System.ComponentModel.DefaultValue(443)]
+        public ulong ProxyPort
+        {
+            get { return __pbn__ProxyPort ?? 443; }
+            set { __pbn__ProxyPort = value; }
+        }
+        public bool ShouldSerializeProxyPort() => __pbn__ProxyPort != null;
+        public void ResetProxyPort() => __pbn__ProxyPort = null;
+        private ulong? __pbn__ProxyPort;
+
+        [global::ProtoBuf.ProtoMember(28, Name = @"proxy_user_name")]
+        [global::System.ComponentModel.DefaultValue("")]
+        public string ProxyUserName
+        {
+            get { return __pbn__ProxyUserName ?? ""; }
+            set { __pbn__ProxyUserName = value; }
+        }
+        public bool ShouldSerializeProxyUserName() => __pbn__ProxyUserName != null;
+        public void ResetProxyUserName() => __pbn__ProxyUserName = null;
+        private string __pbn__ProxyUserName;
+
+        [global::ProtoBuf.ProtoMember(29, Name = @"proxy_password")]
+        [global::System.ComponentModel.DefaultValue("")]
+        public string ProxyPassword
+        {
+            get { return __pbn__ProxyPassword ?? ""; }
+            set { __pbn__ProxyPassword = value; }
+        }
+        public bool ShouldSerializeProxyPassword() => __pbn__ProxyPassword != null;
+        public void ResetProxyPassword() => __pbn__ProxyPassword = null;
+        private string __pbn__ProxyPassword;
+
+        [global::ProtoBuf.ProtoMember(30)]
         [global::System.ComponentModel.DefaultValue(ThreadConfig.PerRequest)]
         public ThreadConfig thread_config
         {
@@ -313,7 +357,7 @@ namespace KinesisProducerNet.Protobuf
         public void Resetthread_config() => __pbn__thread_config = null;
         private ThreadConfig? __pbn__thread_config;
 
-        [global::ProtoBuf.ProtoMember(27, Name = @"thread_pool_size")]
+        [global::ProtoBuf.ProtoMember(31, Name = @"thread_pool_size")]
         [global::System.ComponentModel.DefaultValue(64)]
         public uint ThreadPoolSize
         {

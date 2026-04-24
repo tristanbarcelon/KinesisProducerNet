@@ -1,7 +1,8 @@
+syntax = "proto2";
 import "config.proto";
 
 package Aws.Kinesis.Protobuf;
-option java_package = "com.amazonaws.kinesis.producer.protobuf";
+option java_package = "software.amazon.kinesis.producer.protobuf";
 
 message Tag {
   required string key   = 1;
@@ -33,7 +34,13 @@ message Message {
     MetricsRequest  metrics_request   = 7;
     MetricsResponse metrics_response  = 8;
     SetCredentials  set_credentials   = 9;
+    StreamMetadata  stream_metadata   = 10;
   }
+}
+
+message StreamMetadata {
+  required string stream_name = 1;
+  optional string stream_id   = 2;
 }
 
 message PutRecord {

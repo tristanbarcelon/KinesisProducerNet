@@ -1,0 +1,3 @@
+[submodule "kpl"]
+	path = kpl
+	url = https://github.com/awslabs/amazon-kinesis-producer.git

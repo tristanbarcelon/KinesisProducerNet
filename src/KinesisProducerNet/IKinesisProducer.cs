@@ -27,6 +27,8 @@ namespace KinesisProducerNet
 
         void FlushSync();
 
+        void SetStreamId(string streamName, string streamId);
+
         int GetOutstandingRecordsCount();
     }
 }
